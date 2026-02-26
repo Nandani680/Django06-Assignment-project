@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us - BookHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            color:#fff;
+        }
+
+        /* Navbar */
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 8%;
+            background: rgba(0,0,0,0.2);
+        }
+
+        nav h1{
+            font-size:26px;
+            font-weight:700;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:20px;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:#fff;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#ffd369;
+        }
+
+        /* About Section */
+        .about{
+            min-height:90vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:50px 10%;
+            text-align:center;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .about-container{
+            background: rgba(255,255,255,0.15);
+            padding:40px;
+            border-radius:15px;
+            backdrop-filter: blur(10px);
+            max-width:800px;
+        }
+
+        .about-container h2{
+            font-size:40px;
+            margin-bottom:20px;
+        }
+
+        .about-container p{
+            font-size:17px;
+            line-height:1.7;
+            margin-bottom:15px;
+        }
+
+        /* Features */
+        .features{
+            margin-top:25px;
+        }
+
+        .features div{
+            margin:10px 0;
+            font-weight:500;
+        }
+
+        /* Animation */
+        @keyframes fadeIn{
+            from{opacity:0; transform:translateY(30px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+
+        /* Footer */
+        footer{
+            text-align:center;
+            padding:15px;
+            background:#222;
+            font-size:14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h1>📚 BookHub</h1>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">Login</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="about-container">
+            <h2>About BookHub</h2>
+            <p>
+                BookHub is an online bookstore platform designed to make reading easy and accessible for everyone.
+                We provide academic books, novels, self-help books, and children's books all in one place.
+            </p>
+
+            <p>
+                Our mission is to promote reading culture and provide affordable books to students and book lovers.
+            </p>
+
+            <div class="features">
+                <div>✔ Wide Collection of Books</div>
+                <div>✔ Easy Ordering Process</div>
+                <div>✔ Secure Payment</div>
+                <div>✔ Fast Delivery</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 BookHub | Designed by Nandani 💻
+    </footer>
+
+</body>
+</html>
