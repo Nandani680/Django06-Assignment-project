@@ -2,150 +2,236 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>About Us - BookHub</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>About Us | BookHub Luxury</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
+        :root {
+            --primary-gold: #d4af37;
+            --dark-bg: #121212;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-light: #f4f4f4;
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
         }
 
-        body{
-            background: linear-gradient(135deg, #ff9966, #ff5e62);
-            color:#fff;
+        body {
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
         }
 
-        /* Navbar */
-        nav{
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            padding:20px 8%;
-            background: rgba(0,0,0,0.2);
-        }
-
-        nav h1{
-            font-size:26px;
-            font-weight:700;
-        }
-
-        nav ul{
-            list-style:none;
-            display:flex;
-            gap:20px;
-        }
-
-        nav ul li a{
-            text-decoration:none;
-            color:#fff;
-            font-weight:500;
-            transition:0.3s;
-        }
-
-        nav ul li a:hover{
-            color:#ffd369;
-        }
-
-        /* About Section */
-        .about{
-            min-height:90vh;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            padding:50px 10%;
-            text-align:center;
-            animation: fadeIn 2s ease-in-out;
-        }
-
-        .about-container{
-            background: rgba(255,255,255,0.15);
-            padding:40px;
-            border-radius:15px;
+        /* --- Luxury Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            background: transparent;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
             backdrop-filter: blur(10px);
-            max-width:800px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
-        .about-container h2{
-            font-size:40px;
-            margin-bottom:20px;
+        nav h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            color: var(--primary-gold);
         }
 
-        .about-container p{
-            font-size:17px;
-            line-height:1.7;
-            margin-bottom:15px;
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
         }
 
-        /* Features */
-        .features{
-            margin-top:25px;
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 400;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
         }
 
-        .features div{
-            margin:10px 0;
-            font-weight:500;
+        nav ul li a:hover {
+            color: var(--primary-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
         }
 
-        /* Animation */
-        @keyframes fadeIn{
-            from{opacity:0; transform:translateY(30px);}
-            to{opacity:1; transform:translateY(0);}
+        /* --- Hero / About Section --- */
+        .about-section {
+            padding: 150px 10% 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
         }
 
-        /* Footer */
-        footer{
-            text-align:center;
-            padding:15px;
-            background:#222;
-            font-size:14px;
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 60px;
+            border-radius: 2px; /* Sharp edges look more "Luxury" */
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            animation: slideUp 1.2s ease-out;
         }
 
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px;
+            width: 50px; height: 50px;
+            border-top: 2px solid var(--primary-gold);
+            border-left: 2px solid var(--primary-gold);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 50px;
+            margin-bottom: 30px;
+            color: var(--primary-gold);
+        }
+
+        .about-content p {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        /* --- Feature Grid --- */
+        .luxury-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            border-color: var(--primary-gold);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .feature-item i {
+            color: var(--primary-gold);
+            font-size: 20px;
+        }
+
+        /* --- Action Button --- */
+        .btn-luxury {
+            margin-top: 50px;
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--primary-gold);
+            border: 1px solid var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-luxury:hover {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- Animations --- */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #666;
+        }
     </style>
 </head>
 <body>
 
-    <!-- Navbar -->
     <nav>
-        <h1>📚 BookHub</h1>
+        <h1>BOOKHUB</h1>
         <ul>
-            <li><a href="home.html">Home</a></li>
-            <li><a href="#">Categories</a></li>
-            <li><a href="#">Login</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'categories' %}">Collections</a></li>
+            <li><a href="{% url 'login' %}">Account</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
         </ul>
     </nav>
 
-    <!-- About Section -->
-    <section class="about">
-        <div class="about-container">
-            <h2>About BookHub</h2>
-            <p>
-                BookHub is an online bookstore platform designed to make reading easy and accessible for everyone.
-                We provide academic books, novels, self-help books, and children's books all in one place.
-            </p>
-
-            <p>
-                Our mission is to promote reading culture and provide affordable books to students and book lovers.
-            </p>
-
-            <div class="features">
-                <div>✔ Wide Collection of Books</div>
-                <div>✔ Easy Ordering Process</div>
-                <div>✔ Secure Payment</div>
-                <div>✔ Fast Delivery</div>
+    <section class="about-section">
+        <div class="glass-card">
+            <h2>The Art of Reading</h2>
+            <div class="about-content">
+                <p>Welcome to <strong>BookHub</strong>, a curated sanctuary for the literary enthusiast. We believe that a book is not just a product, but an experience—a gateway to a thousand different lives.</p>
+                <p>Our mission is to bridge the gap between timeless classics and modern masterpieces, delivering excellence to your doorstep with every order.</p>
             </div>
+
+            <div class="luxury-features">
+                <div class="feature-item">
+                    <i class="fas fa-crown"></i>
+                    <span>Premium Curation</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-shipping-fast"></i>
+                    <span>Priority Concierge Delivery</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure End-to-End Encryption</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-gem"></i>
+                    <span>Exclusive First Editions</span>
+                </div>
+            </div>
+
+            <a href="{% url 'categories' %}" class="btn-luxury">Explore the Collection</a>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
-        © 2026 BookHub | Designed by Nandani 💻
+        &copy; 2026 BOOKHUB | EXCELLENCE IN LITERACY | DESIGNED BY NANDANI
     </footer>
 
 </body>
