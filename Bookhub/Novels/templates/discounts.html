@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive Offers | BookHub Luxury</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--dark);
+            background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* --- Navbar (Consistent with your other pages) --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 26px;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- Discount Header --- */
+        .promo-header {
+            text-align: center;
+            padding: 80px 10% 40px;
+        }
+
+        .promo-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 50px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 5px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* --- Discount Grid --- */
+        .discount-container {
+            padding: 0 8% 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .discount-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .discount-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .off-percentage {
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .category-tag {
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .coupon-box {
+            margin: 25px 0;
+            padding: 15px;
+            border: 1px dashed var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--gold);
+            cursor: pointer;
+        }
+
+        .btn-redeem {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            transition: var(--transition);
+        }
+
+        .btn-redeem:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            border-top: 1px solid var(--border);
+            color: #444;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="{% url 'home' %}" class="logo">BOOKHUB</a>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'categories' %}">Collections</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </div>
+    </nav>
+
+    <div class="promo-header">
+        <span class="badge">Limited Time Privilege</span>
+        <h1>Curated Offers</h1>
+        <p>Investment in knowledge always pays the best interest.</p>
+    </div>
+
+    <div class="discount-container">
+        <div class="discount-card">
+            <span class="category-tag">Technical Library</span>
+            <span class="off-percentage">20% OFF</span>
+            <p>On all Engineering & Coding Masterpieces</p>
+            <div class="coupon-box" onclick="copyCode('TECH20')">CODE: TECH20</div>
+            <a href="{% url 'category_view' 'technical' %}" class="btn-redeem">Shop Collection</a>
+        </div>
+
+        <div class="discount-card">
+            <span class="category-tag">Classic Novels</span>
+            <span class="off-percentage">Buy 2 Get 1</span>
+            <p>Expand your personal sanctuary of stories</p>
+            <div class="coupon-box" onclick="copyCode('NOVELFREE')">CODE: NOVELFREE</div>
+            <a href="{% url 'category_view' 'novels' %}" class="btn-redeem">Shop Collection</a>
+        </div>
+
+        <div class="discount-card">
+            <span class="category-tag">Goal Achievers</span>
+            <span class="off-percentage">15% OFF</span>
+            <p>Premium study material for Government Exams</p>
+            <div class="coupon-box" onclick="copyCode('GOVT15')">CODE: GOVT15</div>
+            <a href="{% url 'category_view' 'goverment' %}" class="btn-redeem">Shop Collection</a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 BOOKHUB | EXCELLENCE IN LITERACY | DESIGNED BY NANDANI
+    </footer>
+
+    <script>
+        function copyCode(code) {
+            navigator.clipboard.writeText(code);
+            alert("Luxury Code " + code + " copied to clipboard!");
+        }
+    </script>
+</body>
+</html>

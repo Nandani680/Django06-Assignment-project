@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - The Lost Chapter | BookHub</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --text-gray: #888;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            background-image: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .error-wrapper {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        /* Large 404 with Glitch Effect */
+        .error-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(100px, 20vw, 200px);
+            font-weight: 700;
+            line-height: 1;
+            color: var(--gold);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .error-number::before, .error-number::after {
+            content: "404";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.8;
+        }
+
+        .error-number::before {
+            color: #ff00c1; /* Slight neon edge for luxury glitch */
+            z-index: -1;
+            animation: glitch 3s infinite;
+        }
+
+        .error-number::after {
+            color: #00fff0;
+            z-index: -2;
+            animation: glitch 2s infinite reverse;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        p {
+            color: var(--text-gray);
+            max-width: 450px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* Luxury Action Button */
+        .btn-return {
+            padding: 15px 45px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-return:hover {
+            background: var(--gold);
+            color: var(--dark);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Decorative background element */
+        .bg-icon {
+            position: absolute;
+            font-size: 30vw;
+            color: rgba(212, 175, 55, 0.03);
+            z-index: 1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-icon">📖</div>
+
+    <div class="error-wrapper">
+        <div class="error-number">404</div>
+        <h2>The Lost Chapter</h2>
+        <p>The page you are looking for has been moved, deleted, or was never written in our library. Let's find your way back.</p>
+        
+        <a href="{% url 'home' %}" class="btn-return">Back to Library</a>
+    </div>
+
+</body>
+</html>
